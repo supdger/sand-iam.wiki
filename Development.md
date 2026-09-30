@@ -1,0 +1,36 @@
+# 开发入口
+
+SandIAM 的权威源码在 `sand-plugins` 源码集合的 `sand-iam/`。独立产品仓用于产品分发；宿主中的安装副本不是权威源码。开发前先取得与待改候选一致的完整源码、现有任务与贡献要求，不能从演示环境反向复制代码。
+
+## 找到要改的部分
+
+| 目标 | 源码位置 | 先确认的边界 |
+| --- | --- | --- |
+| API、身份、策略与审计 | `plugin/sand-iam/` | PostgreSQL、应用隔离、稳定错误码；业务资源由应用定义 |
+| 管理页面 | `sandadmin-artd/src/views/plugin/sand-iam/` | 管理员权限与管理范围，实际宿主前端发布入口 |
+| 应用用户门户 | `portal/` | 应用用户会话，不消费后台管理员会话 |
+| 客户端契约 | `sdk/php/`、`sdk/typescript/`、`sdk/dart/` | 同时核对请求、错误码、秘密一次性交付和重试语义 |
+| 数据结构与生命周期 | `migrations/`、`lifecycle/`、根 SQL | 已发布迁移不可改，追加迁移和精确升级前提 |
+| 发布输入 | `release-build-contract.json`、`tools/package-payload-policy.php` | clean commit、锁文件、生成范围和许可材料 |
+
+公开详细文档维护在本 Wiki；仓库的 README、CHANGELOG、贡献与安全入口保持简明。既有内部产品规格、接口冻结和验收记录仍保留原位置，本指南不迁移或删除它们。`docs/user-guide/` 当前还是安装包输入，不能仅为整理 Wiki 删除或改写它；需要调整包输入时应独立说明升级与离线文档影响。
+
+## 安全的本地起点
+
+以下命令从匹配源码的 `sand-iam/` 目录执行，要求已有 PHP 与锁定依赖。它们只检查文件、发布载荷和 SBOM，不连接数据库或启动服务：
+
+```sh
+php tools/check-package-integrity.php
+php tools/check-release-payload.php
+php tools/generate-sbom.php --check
+```
+
+命令必须正常结束，并保留报告中未检查的部分。它们不证明安装、浏览器、外部协议或业务副作用已经通过。SDK 与 consumer 的检查入口见[PHP](PHP-SDK)、[TypeScript](TypeScript-SDK)、[Dart](Dart-SDK)和具体示例页。
+
+数据库、服务启停、宿主同步、签名、提交、推送和发布分别按实际任务授权执行。本页不是这些动作的自动授权。贡献提交采用 DCO：由实际贡献者提供真实 `Signed-off-by`，不得代签。
+
+## 提交问题或贡献
+
+说明可复现的触发条件、预期结果、当前行为、版本、错误码与脱敏 request ID；保留正向、拒绝、撤销和审计验证。安全问题按匹配版本包中的 `SECURITY.md` 私下报告，不公开令牌、密码、个人数据、私钥或数据库备份。
+
+[文档首页](Home) · [排障](Troubleshooting)
