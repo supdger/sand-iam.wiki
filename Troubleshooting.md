@@ -1,6 +1,6 @@
 # 排障指南
 
-适用于 SandIAM `0.7.3` 源码候选；安装兼容性与真实操作结果须在自己的隔离环境确认。当前候选尚未形成正式发行，发行状态见[版本与兼容性](Version-and-compatibility)。
+本页原按 SandIAM `0.7.3` 整理，保留历史操作与专业接入说明。当前已有正式发行；发布状态、已验证范围及与历史版本的差异见[版本与兼容性](Version-and-compatibility)和[版本更新](Changelog)。实际操作前核对所用版本，安装与首次使用按当前[安装指南](Installation-and-upgrade)和[第一次使用](First-use)开始。
 
 先记录 SandIAM、SandAdmin 和 PostgreSQL 版本、操作时间、页面或接口、错误码、request id、
 组织/应用/环境代码和脱敏日志。不要发送密码、令牌、凭证、恢复码、私钥或数据库备份。

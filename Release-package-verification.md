@@ -1,6 +1,14 @@
 # 发布包校验
 
-适用于 SandIAM `0.7.3` 源码候选；安装兼容性与真实操作结果须在自己的隔离环境确认。当前候选尚未形成正式发行，发行状态见[版本与兼容性](Version-and-compatibility)。
+先从[最新正式版](https://github.com/supdger/sand-iam/releases/latest)选择 Release 附件中的完整 `sand-iam-<版本>.zip`。GitHub Source code archive 不作为安装包。核对该 Release 的版本、源码来源、SHA-256 和实际提供的校验材料，再上传到宿主插件仓库。
+
+## 当前正式版的下载校验
+
+[0.8.3 Release](https://github.com/supdger/sand-iam/releases/tag/v0.8.3)使用受支持 v1 manifest 与 SHA-256 校验，未签名。ZIP 为 `sand-iam-0.8.3.zip`，SHA-256 为 `ead163aceb2aa04bcbe8ba52a0820bf711716de88899bf68dedf3a0b1b164746`，来源标签 `v0.8.3` 对应 `dfb64eebabb7bf0e02f8fd5153917e16f3ea15a7`。核对结果仍不证明目标宿主安装或业务验收完成。
+
+有包外签名要求的环境不能把 SHA-256 当作签名，须按自身部署要求取得相应可信材料。本页下方保留历史候选的签名契约，仅在所取包确实提供这些材料时适用，不用于宣称当前正式包已签名。
+
+## 历史候选的签名契约
 
 SandIAM 的正式候选交付应同时提供四个彼此独立的文件：
 

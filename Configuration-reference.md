@@ -1,6 +1,6 @@
 # 配置参考
 
-适用于 SandIAM `0.7.3` 源码候选；安装兼容性与真实操作结果须在自己的隔离环境确认。当前候选尚未形成正式发行，发行状态见[版本与兼容性](Version-and-compatibility)。
+本页基础配置已按公开 `0.8.3` 的 `config/app.php` 与运行配置预检定义核对。当前正式版和兼容范围见[版本与兼容性](Version-and-compatibility)，升级影响见[版本更新](Changelog)。配置检查与目标宿主实际运行分别验证。
 
 SandIAM 从宿主运行环境读取配置。秘密必须由部署平台或密钥管理系统注入，不应写入仓库、镜像、
 启动命令、日志或截图。修改环境变量后，只有按宿主运维流程重载或重启相应进程才会生效；先取得
@@ -56,6 +56,8 @@ php -r 'echo bin2hex(random_bytes(32)), PHP_EOL;'
 | `SAND_IAM_FEDERATION_ENCRYPTION_KEY` | 空 | 外部身份源配置及联合事务材料，base64 32 字节。 |
 
 ## 应用体验、消息与身份生命周期
+
+首次使用内置应用门户时，部署方须启用 `SAND_IAM_APPLICATION_EXPERIENCE_ENABLED=1`，并在后台配置该应用启用的登录外观和认证方式；环境开关默认 `0`，仅保存后台记录不会打开门户能力。邀请开户还须启用 `SAND_IAM_IDENTITY_LIFECYCLE_ENABLED=1` 并配置邀请密钥、令牌 pepper 与接受邀请的 HTTPS 地址。已有登录账号不要求重新邀请；这些变更按宿主运维流程激活后再验证登录。
 
 | 配置键 | 默认值 | 用途与启用条件 |
 | --- | --- | --- |

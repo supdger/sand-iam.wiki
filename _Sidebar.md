@@ -1,5 +1,9 @@
 [SandIAM 文档首页](Home)
 
+**版本更新**
+
+- [版本变化与升级影响](Changelog)
+
 **开始使用**
 
 - [版本与兼容性](Version-and-compatibility)

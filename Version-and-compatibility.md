@@ -1,21 +1,28 @@
 # 版本与兼容性
 
-本文对应 SandIAM **0.7.3 源码候选**。`info.ini` 的 `version=0.7.3` 与 `support=">=0.1.0"` 是包元数据；当前 README 面向 SandAdmin `0.1.x`。这个最低要求不证明任意较新宿主都已测试，目录中的 `host_min` / `host_max` 还须按实际发行条目核对。
+最新正式版从 [Releases/latest](https://github.com/supdger/sand-iam/releases/latest) 获取。近期变化与升级影响见[版本更新](Changelog)，逐段旧版升级前提见[升级版本参考](Upgrade-history)。本页说明兼容条件和已知验证范围，不代替对应版本的 Release。
 
-2026-09-30 的只读核查显示：独立产品仓 [supdger/sand-iam](https://github.com/supdger/sand-iam) 存在，但没有可取得的 latest Release；该仓内容也没有本指南引用的 SDK 和完整示例。应由维护者提供与本指南一致的源码候选与校验输入，不能把独立仓当前 main 当成 0.7.3 完整发行包。以后取得发行版时，以具体版本的 Release、包摘要和签名为准。
+## 安装条件
 
-| 项目 | 当前依据 | 验证边界 |
-| --- | --- | --- |
-| 数据库 | 仅 PostgreSQL；`sand_iam_*` 表 | 本轮没有执行安装、迁移或恢复 |
-| PHP | `>=8.2`，扩展清单见[安装](Installation-and-upgrade) | 运行要求检查仅检查当前 PHP，不测数据库或真实协议 |
-| 正常升级 | `0.7.2 → 0.7.3`，完成 `001–040` 后执行 `041` | 不允许跨过未声明版本；精确前提见[版本参考](Upgrade-history) |
-| 发布包来源 | clean Git commit、可复现 ZIP、包外 Ed25519 签名 | [包校验](Release-package-verification)通过仍不证明目标宿主可用 |
-| 前端与门户 | 包内管理端源码和门户载荷 | 必须另完成宿主构建、部署及真实入口验证 |
-| SDK | PHP、TypeScript、Dart 本地源码/包 | 示例不代表 Composer/npm/pub.dev 已发布 |
-| 外部协议 | OIDC、联合身份、SCIM、CAS、Kerberos/RADIUS 等按配置启用 | 路由存在与 mock 通过不证明真实对端互操作 |
+| 项目 | 要求与核对方式 |
+| --- | --- |
+| 宿主 | SandAdmin；核对所选安装包 `info.ini` 与插件仓库中该版本的宿主范围，当前发布线面向 `0.1.x`。 |
+| 安装器 | SandPackage；下载、上传和生命周期均通过宿主插件管理完成。 |
+| 数据库 | 仅 PostgreSQL，使用现有宿主数据库；插件不创建数据库。 |
+| PHP | `>=8.2`；扩展与运行预检见[安装与升级](Installation-and-upgrade)。 |
+| 管理端 | 包内为源码，需由宿主构建、激活；安装文件存在不等于菜单页面已经可用。 |
+| 业务接入 | 业务应用执行授权并落实数据范围，执行前复核实体；后台保存配置不等于业务已经生效。 |
 
-当前源码候选的最终 clean commit、可复现候选 ZIP、包外签名和正式宿主验收尚未同时形成。发布状态、源码检查、包检查、启动和业务验收应分别记录。
+## 当前发布与验证范围
 
-管理 OpenAPI 的 `0.13.0-candidate` 是接口契约版本，不是插件发行版本。随包 runtime 和 TypeScript `dist/` 的来源与工具链由 `release-build-contract.json` 固定；正式候选不可从本地缓存或 ignored 文件替代来源证明。
+2026-10-03 已公开 [0.8.3 正式版](https://github.com/supdger/sand-iam/releases/tag/v0.8.3)。该版 Release 记录 Windows 标准升级、允许/拒绝、保存/发布、撤销与审计已验；Mac 仅验证事务回滚，未安装本版或验证界面，受限角色未实机验。该记录不证明任意宿主、数据库或协议组合都已验收。
+
+本版使用 v1 manifest 与 SHA-256 下载校验，未提供包外签名。来源校验及额外签名要求见[发布包校验](Release-package-verification)。升级账本与结构前提见[安装与升级](Installation-and-upgrade)。
+
+## 接口与历史说明
+
+管理 OpenAPI 的接口契约版本与插件发行版本分别维护；SDK 发布渠道与支持范围须按对应 SDK 页面核对。OIDC、SCIM、CAS、Kerberos 等对接能力需要各自配置及真实对端验证，路由存在不证明互操作通过。
+
+旧 0.7.3 候选指南的签名契约与 42 条迁移账本不能直接作为当前正式版的安装或升级要求。历史账本前提保留在[升级版本参考](Upgrade-history)。
 
 [文档首页](Home) · [安装与升级](Installation-and-upgrade)
