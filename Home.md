@@ -25,3 +25,7 @@ SandIAM 为 SandAdmin 提供客户主体、应用、环境、身份、策略、�
 - [独立业务 consumer](Standalone-consumer)、[机器 provider 与 caller](Machine-service-provider)：隔离环境的完整示例入口；源码和离线检查不替代真实运行。
 
 参与开发见[开发入口](Development)，核对旧版本升级前提见[升级版本参考](Upgrade-history)。
+
+详细操作文档的维护入口统一在本 Wiki。本次源码整改后的后续构建不再复制整套指南；已公开 v0.8.3 的 1053 条目 ZIP 保留原载荷，本轮不重打包或替换发行件。离线操作前取得所选版本对应的指南。
+
+源码目录和构建校验见 [开发入口](Development)与[构建校验](Build-tools)。

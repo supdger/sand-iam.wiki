@@ -2,9 +2,9 @@
 
 ## 文件来源、Shell 与工作目录
 
-先由维护者提供与 `0.7.3` 候选一致的完整包或源码目录，保留 SDK 与示例的相对目录关系。本页不从当前公共分发仓推断可以取得这些文件。下列命令使用 POSIX shell（Linux/macOS）；Windows 使用受控 POSIX shell，或按目标环境转换为 PowerShell 后另行验证。
+从独立 [sand-iam 源码仓](https://github.com/supdger/sand-iam) 取得选定的 `0.8.3` 候选 revision，保留 `sdk/` 与 `examples/` 的相对目录关系。源码中已包含本页文件；源码候选不等于可下载的正式发行包，也不能混用历史 preview 的服务端与当前 SDK。下列命令使用 POSIX shell（Linux/macOS）；Windows 使用受控 POSIX shell，或按目标环境转换为 PowerShell 后另行验证。
 
-把 `SAND_IAM_ROOT` 设置为包含 `info.ini`、`sdk/` 与 `examples/` 的 SandIAM 包根；源码集合中它是 `sand-plugins/sand-iam/`，完整包解压后可能直接是解压目录。先检查该根，再进入本页目录：
+把 `SAND_IAM_ROOT` 设置为包含 `info.ini`、`sdk/` 与 `examples/` 的 SandIAM 包根；独立源码仓中它是 `sand-iam/`，完整包解压后可能直接是解压目录。先检查该根，再进入本页目录：
 
 ```sh
 : "${SAND_IAM_ROOT:?set the matching SandIAM package root}"
@@ -17,7 +17,7 @@ cd "$SAND_IAM_ROOT/examples/machine-service-client" || exit 1
 `issue_context.php` / `verify_context.php` / `http_client_test.php` 从本页工作目录运行；Provider B 的 `composer install` 与 `php caller/invoke.php` 须先 `cd "$SAND_IAM_ROOT/examples/machine-service-client/provider"`，schema与public路径也以 provider为基准。
 
 
-适用于 SandIAM `0.7.3` 源码候选；安装兼容性与真实操作结果须在自己的隔离环境确认。当前候选尚未形成正式发行，发行状态见[版本与兼容性](Version-and-compatibility)。
+源码入口对应独立 SandIAM `0.8.3` 候选；SDK 与示例随该源码提供，0.8.3 已公开发布，具体资产与验收范围见版本与兼容性页面。正文操作说明沿用既有指南，本轮未重新执行依赖安装或真实业务联调；使用前核对服务端版本和隔离环境。公开历史 `v0.7.6-preview` 与当前源码候选的边界见[版本与兼容性](Version-and-compatibility)。
 
 本目录提供两种后端机器接入入口，不适用于浏览器或普通用户令牌：
 

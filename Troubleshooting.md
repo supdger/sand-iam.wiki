@@ -1,6 +1,6 @@
-# 排障指南
+> 本页由独立源码仓的详细指南迁入 Wiki。当前已公开版本为 0.8.3；正文中的候选或历史验收描述保留各自适用范围，不作为本轮运行证明。发行状态和真实验收范围见 [版本与兼容性](Version-and-compatibility)。
 
-本页原按 SandIAM `0.7.3` 整理，保留历史操作与专业接入说明。当前已有正式发行；发布状态、已验证范围及与历史版本的差异见[版本与兼容性](Version-and-compatibility)和[版本更新](Changelog)。实际操作前核对所用版本，安装与首次使用按当前[安装指南](Installation-and-upgrade)和[第一次使用](First-use)开始。
+# 排障指南
 
 先记录 SandIAM、SandAdmin 和 PostgreSQL 版本、操作时间、页面或接口、错误码、request id、
 组织/应用/环境代码和脱敏日志。不要发送密码、令牌、凭证、恢复码、私钥或数据库备份。
@@ -36,6 +36,4 @@ Webhook 可使用 `X-SandIAM-Event-Id` 关联同一事件。`delivered` 表示�
 如果问题涉及越权、身份冒用、密钥泄露或审计缺失，请停止扩大影响，撤销相关凭证或会话，
 并按根目录 `SECURITY.md` 私下报告。
 
----
-
-[文档首页](Home) · [排障](Troubleshooting)
+[文档首页](Home) · [迁移前历史说明](History-073-Troubleshooting)

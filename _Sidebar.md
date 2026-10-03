@@ -36,4 +36,5 @@
 - [安全加固](Security-hardening)
 - [备份恢复](Backup-and-restore)
 - [开发入口](Development)
+- [构建与校验](Build-tools)
 - [升级版本参考](Upgrade-history)

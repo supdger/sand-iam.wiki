@@ -38,3 +38,22 @@
 发布/回滚指针受同策略、同应用组合外键保护；迁移账本为 42 行且最大修订号为 41。
 生成的 `update.sql` 将 0.7.3 preflight 与 041 放在同一个显式 PostgreSQL 事务中。
 
+
+## 文档迁移前版本
+
+以下页面完整保留迁移前已公开说明；适用其各自声明的版本，不作为 0.8.3 候选验收证据。
+
+- [Application-integration](History-073-Application-integration)
+- [Application-user-guide](History-073-Application-user-guide)
+- [Backup-and-restore](History-073-Backup-and-restore)
+- [Configuration-reference](History-073-Configuration-reference)
+- [Installation-and-upgrade](History-073-Installation-and-upgrade)
+- [OpenAPI-import](History-073-OpenAPI-import)
+- [Release-package-verification](History-073-Release-package-verification)
+- [First-use](History-073-First-use)
+- [Administrator-guide](History-073-Administrator-guide)
+- [Security-hardening](History-073-Security-hardening)
+- [Troubleshooting](History-073-Troubleshooting)
+
+- [迁移前文档首页](History-073-Home)
+- [迁移前兼容性声明](History-073-Version-and-compatibility)

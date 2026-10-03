@@ -34,3 +34,5 @@
 继续配置人员权限见[管理员操作](Administrator-guide)，应用用户日常操作见[应用用户操作](Application-user-guide)，系统调用见[机器调用](Machine-service-integration)。
 
 [文档首页](Home) · [版本更新](Changelog)
+
+详细操作文档的维护入口统一在本 Wiki。本次源码整改后的后续构建不再复制整套指南；已公开 v0.8.3 的 1053 条目 ZIP 保留原载荷，本轮不重打包或替换发行件。离线操作前取得所选版本对应的指南。

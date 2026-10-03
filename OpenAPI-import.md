@@ -1,6 +1,6 @@
-# OpenAPI 接口目录导入
+> 本页由独立源码仓的详细指南迁入 Wiki。0.8.3 已公开发行；本文中的历史候选验收描述仍保留原适用范围，不作为本轮运行证据。安装、升级和业务验收范围见 [版本与兼容性](Version-and-compatibility)。
 
-适用于 SandIAM `0.7.3` 源码候选；安装兼容性与真实操作结果须在自己的隔离环境确认。当前候选尚未形成正式发行，发行状态见[版本与兼容性](Version-and-compatibility)。
+# OpenAPI 接口目录导入
 
 SandIAM 管理台的 **路由清单 → 导入 OpenAPI 接口目录** 接受 OpenAPI 3.0/3.1
 JSON 导入包。导入包把文档中的每个 HTTP operation 映射到当前应用中已经存在的
@@ -75,6 +75,4 @@ await management.openApiImportApply(SandIamOpenApiImportOperation(
 导入包不得包含密码、令牌、客户端密钥或真实凭证。预检返回未映射 operation、
 资源不存在、动作未发布、归属冲突或 stale 错误时，按错误详情修正后重新预检。
 
----
-
-[文档首页](Home) · [排障](Troubleshooting)
+[文档首页](Home) · [迁移前历史说明](History-073-OpenAPI-import)

@@ -1,6 +1,6 @@
 # SandIAM PHP SDK
 
-适用于 SandIAM `0.7.3` 源码候选；安装兼容性与真实操作结果须在自己的隔离环境确认。当前候选尚未形成正式发行，发行状态见[版本与兼容性](Version-and-compatibility)。
+源码入口对应独立 SandIAM `0.8.3` 候选；SDK 与示例随该源码提供，0.8.3 已公开发布，具体资产与验收范围见版本与兼容性页面。正文操作说明沿用既有指南，本轮未重新执行依赖安装或真实业务联调；使用前核对服务端版本和隔离环境。公开历史 `v0.7.6-preview` 与当前源码候选的边界见[版本与兼容性](Version-and-compatibility)。
 
 接受邀请使用 `$client->acceptInvitation($invitationToken, $username, $password, $displayName, $requestId)`，返回 `id/display_name`，之后仍须登录。请求匿名发送，邀请令牌仅放在 POST body，不拼进 API URL；服务端依据邀请确定所属应用，SDK 不另传组织/应用。失败保留服务端错误码，不自动重试。
 
@@ -22,12 +22,12 @@ MFA 登录挑战使用 `verifyMfaChallenge(['challenge_token' => $challenge, 'me
 
 ## 包外 consumer 安装与最小程序
 
-先由维护者提供与当前候选匹配的源码目录或 SDK 包；以下相对路径假定 consumer 与 `sand-plugins/` 为同级目录。独立 `sand-iam` 公共仓当前不承诺提供这些 SDK，不能仅凭示例路径从网上取得当前候选。
+先由维护者提供与当前候选匹配的源码目录或 SDK 包；以下相对路径假定 consumer 与检出的独立 `sand-iam/` 仓为同级目录。核对所选 revision 中的 SDK 与服务端契约一致；本地 path 依赖不表示注册表已发布。
 
 从源码目录使用本地 path repository 的 consumer，可执行：
 
 ```sh
-composer config repositories.sand-iam path ../sand-plugins/sand-iam/sdk/php
+composer config repositories.sand-iam path ../sand-iam/sdk/php
 composer require sand/iam-sdk:*
 ```
 

@@ -1,6 +1,6 @@
 # 开发入口
 
-SandIAM 的权威源码在 `sand-plugins` 源码集合的 `sand-iam/`。独立产品仓用于产品分发；宿主中的安装副本不是权威源码。开发前先取得与待改候选一致的完整源码、现有任务与贡献要求，不能从演示环境反向复制代码。
+SandIAM 的权威源码是 [supdger/sand-iam](https://github.com/supdger/sand-iam)。宿主安装副本用于部署和验收；开发从所选 revision 的独立源码仓与贡献说明开始。
 
 ## 找到要改的部分
 
@@ -13,7 +13,7 @@ SandIAM 的权威源码在 `sand-plugins` 源码集合的 `sand-iam/`。独立�
 | 数据结构与生命周期 | `migrations/`、`lifecycle/`、根 SQL | 已发布迁移不可改，追加迁移和精确升级前提 |
 | 发布输入 | `release-build-contract.json`、`tools/package-payload-policy.php` | clean commit、锁文件、生成范围和许可材料 |
 
-公开详细文档维护在本 Wiki；仓库的 README、CHANGELOG、贡献与安全入口保持简明。既有内部产品规格、接口冻结和验收记录仍保留原位置，本指南不迁移或删除它们。`docs/user-guide/` 当前还是安装包输入，不能仅为整理 Wiki 删除或改写它；需要调整包输入时应独立说明升级与离线文档影响。
+公开详细文档统一维护在本 Wiki；仓库保留 README、CHANGELOG、贡献与安全入口，以及直接约束源码的产品、授权与 P0 契约。本次源码整改后的后续构建通过 README 链接本 Wiki，不再复制整套指南。已公开 v0.8.3 的 1053 条目 ZIP 保留原载荷，本轮不重打包或替换发行件。离线操作前应从匹配版本的 Wiki 获取指南；迁移前说明见 [历史文档](Upgrade-history)。工具入口与构建边界见 [构建与校验](Build-tools)。
 
 ## 安全的本地起点
 
@@ -34,3 +34,5 @@ php tools/generate-sbom.php --check
 说明可复现的触发条件、预期结果、当前行为、版本、错误码与脱敏 request ID；保留正向、拒绝、撤销和审计验证。安全问题按匹配版本包中的 `SECURITY.md` 私下报告，不公开令牌、密码、个人数据、私钥或数据库备份。
 
 [文档首页](Home) · [排障](Troubleshooting)
+
+长期运行边界与已冻结能力见 [开发运行契约](Runtime-contracts)。
