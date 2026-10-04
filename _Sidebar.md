@@ -6,6 +6,7 @@
 
 **开始使用**
 
+- [与 Casdoor 完整对比](Comparison-with-Casdoor)
 - [版本与兼容性](Version-and-compatibility)
 - [发布包校验](Release-package-verification)
 - [安装与升级](Installation-and-upgrade)

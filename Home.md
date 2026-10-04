@@ -10,6 +10,8 @@ SandIAM 为 SandAdmin 提供客户主体、应用、环境、身份、策略、�
 
 ## 从你的任务开始
 
+选型或核对完整能力边界，见[SandIAM 与 Casdoor 完整对比](Comparison-with-Casdoor)，包含原需求七个领域、协议方向、Casbin 职责及分版本验收证据。
+
 | 你要做什么 | 阅读顺序 | 完成标志 |
 | --- | --- | --- |
 | 首次部署 | [包校验](Release-package-verification) → [安装与升级](Installation-and-upgrade) → [配置](Configuration-reference) | SandPackage 安装明确成功、菜单和独立门户可打开，并完成隔离验证 |
