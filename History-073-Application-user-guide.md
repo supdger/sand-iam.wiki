@@ -2,7 +2,7 @@
 
 # 应用用户操作
 
-适用于 SandIAM `0.7.3` 源码候选；安装兼容性与真实操作结果须在自己的隔离环境确认。当前候选尚未形成正式发行，发行状态见[版本与兼容性](Version-and-compatibility)。
+适用于 SandIAM `0.7.3` 源码候选；安装兼容性与真实操作结果须在自己的隔离环境确认。当前候选尚未形成正式发行，发行状态见[版本与兼容性](History-073-Version-and-compatibility)。
 
 应用用户从接入应用提供的独立入口登录，不使用 SandAdmin 后台账号。该应用的门户入口是：
 
@@ -59,4 +59,4 @@ https://<SandIAM 宿主>/app/sand-iam/account/
 
 ---
 
-[文档首页](Home) · [排障](History-073-Troubleshooting)
+[文档首页](History-073-Home) · [排障](History-073-Troubleshooting)

@@ -9,9 +9,9 @@
 | 项目 | 当前依据 | 验证边界 |
 | --- | --- | --- |
 | 数据库 | 仅 PostgreSQL；`sand_iam_*` 表 | 本轮没有执行安装、迁移或恢复 |
-| PHP | `>=8.2`，扩展清单见[安装](Installation-and-upgrade) | 运行要求检查仅检查当前 PHP，不测数据库或真实协议 |
+| PHP | `>=8.2`，扩展清单见[安装](History-073-Installation-and-upgrade) | 运行要求检查仅检查当前 PHP，不测数据库或真实协议 |
 | 正常升级 | `0.7.2 → 0.7.3`，完成 `001–040` 后执行 `041` | 不允许跨过未声明版本；精确前提见[版本参考](Upgrade-history) |
-| 发布包来源 | clean Git commit、可复现 ZIP、包外 Ed25519 签名 | [包校验](Release-package-verification)通过仍不证明目标宿主可用 |
+| 发布包来源 | clean Git commit、可复现 ZIP、包外 Ed25519 签名 | [包校验](History-073-Release-package-verification)通过仍不证明目标宿主可用 |
 | 前端与门户 | 包内管理端源码和门户载荷 | 必须另完成宿主构建、部署及真实入口验证 |
 | SDK | PHP、TypeScript、Dart 本地源码/包 | 示例不代表 Composer/npm/pub.dev 已发布 |
 | 外部协议 | OIDC、联合身份、SCIM、CAS、Kerberos/RADIUS 等按配置启用 | 路由存在与 mock 通过不证明真实对端互操作 |
@@ -20,4 +20,4 @@
 
 管理 OpenAPI 的 `0.13.0-candidate` 是接口契约版本，不是插件发行版本。随包 runtime 和 TypeScript `dist/` 的来源与工具链由 `release-build-contract.json` 固定；正式候选不可从本地缓存或 ignored 文件替代来源证明。
 
-[文档首页](Home) · [安装与升级](Installation-and-upgrade)
+[文档首页](History-073-Home) · [安装与升级](History-073-Installation-and-upgrade)

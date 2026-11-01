@@ -2,7 +2,7 @@
 
 # 第一次使用 SandIAM
 
-适用于 SandIAM `0.7.3` 源码候选；安装兼容性与真实操作结果须在自己的隔离环境确认。当前候选尚未形成正式发行，发行状态见[版本与兼容性](Version-and-compatibility)。
+适用于 SandIAM `0.7.3` 源码候选；安装兼容性与真实操作结果须在自己的隔离环境确认。当前候选尚未形成正式发行，发行状态见[版本与兼容性](History-073-Version-and-compatibility)。
 
 > 需要完整的日常操作、七条操作链、撤销、审计和故障处理时，请看[SandIAM 手把手使用说明](History-073-Administrator-guide)。
 
@@ -119,4 +119,4 @@
 
 ---
 
-[文档首页](Home) · [排障](History-073-Troubleshooting)
+[文档首页](History-073-Home) · [排障](History-073-Troubleshooting)

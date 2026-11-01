@@ -2,7 +2,7 @@
 
 # 发布包校验
 
-适用于 SandIAM `0.7.3` 源码候选；安装兼容性与真实操作结果须在自己的隔离环境确认。当前候选尚未形成正式发行，发行状态见[版本与兼容性](Version-and-compatibility)。
+适用于 SandIAM `0.7.3` 源码候选；安装兼容性与真实操作结果须在自己的隔离环境确认。当前候选尚未形成正式发行，发行状态见[版本与兼容性](History-073-Version-and-compatibility)。
 
 SandIAM 的正式候选交付应同时提供四个彼此独立的文件：
 
@@ -63,4 +63,4 @@ PostgreSQL、身份提供方或业务系统中完成安装和兼容性验证。�
 
 ---
 
-[文档首页](Home) · [排障](History-073-Troubleshooting)
+[文档首页](History-073-Home) · [排障](History-073-Troubleshooting)

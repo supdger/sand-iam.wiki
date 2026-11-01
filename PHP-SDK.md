@@ -1,6 +1,6 @@
 # SandIAM PHP SDK
 
-源码入口对应独立 SandIAM `0.8.3` 候选；SDK 与示例随该源码提供，0.8.3 已公开发布，具体资产与验收范围见版本与兼容性页面。正文操作说明沿用既有指南，本轮未重新执行依赖安装或真实业务联调；使用前核对服务端版本和隔离环境。公开历史 `v0.7.6-preview` 与当前源码候选的边界见[版本与兼容性](Version-and-compatibility)。
+源码入口对应独立 SandIAM `0.8.4` 源码；SDK 与示例随该源码提供，具体资产与验收范围见[版本与兼容性](Version-and-compatibility)。正文操作说明沿用既有指南，使用前核对服务端版本和隔离环境。公开历史 `v0.7.6-preview` 与当前源码的边界同见该页。
 
 接受邀请使用 `$client->acceptInvitation($invitationToken, $username, $password, $displayName, $requestId)`，返回 `id/display_name`，之后仍须登录。请求匿名发送，邀请令牌仅放在 POST body，不拼进 API URL；服务端依据邀请确定所属应用，SDK 不另传组织/应用。失败保留服务端错误码，不自动重试。
 
@@ -45,7 +45,7 @@ $claims = $iam->verifyContext($issued['context'], 'document-service', 'document-
 if (($claims['context_id'] ?? '') !== $issued['context_id']) throw new RuntimeException('SandIAM context verification failed');
 ```
 
-`issueContext` 仅能在可信服务端使用；把短期 context 经内部可信通道交给目标服务，目标服务验证成功后才执行副作用。请在自己的隔离环境运行该程序并核对审计；本 README 不把示例视为真实调用已通过。
+`issueContext` 仅能在可信服务端使用；把短期 context 经内部可信通道交给目标服务，目标服务验证成功后才执行副作用。请在自己的隔离环境运行该程序并核对审计；本页不把示例视为真实调用已通过。
 
 ## 应用用户的 MFA 管理
 

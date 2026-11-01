@@ -21,10 +21,9 @@
 
 - 通过 SandAdmin 插件仓库或完整 ZIP 安装升级。严格核对账本和结构：匹配 43 条历史契约时执行 043 达到 44 条；匹配 44 条时只升级载荷，不重放迁移；未知结构拒绝。升级前备份，不手改账本或数据库。
 - 管理端仍以源码交付，由宿主构建和激活。公开 0.7.6-preview.2 的冻结 43 契约匹配，现场仍须核对实际结构。
-- Release 记录 Windows 标准升级、允许/拒绝、保存/发布、撤销与审计已验；Mac 仅验证事务回滚，本版安装和界面及受限角色尚未实机验。该记录不代表所有宿主组合验收通过。
-- 本包未签名，使用 v1 manifest 与 SHA-256 校验；有签名要求的部署需另核对要求。
+- 实机验收范围、签名与校验方式见[版本与兼容性](Version-and-compatibility)，该页是这两项事实的唯一权威。
 
-依据：[正式 Release](https://github.com/supdger/sand-iam/releases/tag/v0.8.3)、标签 `v0.8.3`（`dfb64eebabb7bf0e02f8fd5153917e16f3ea15a7`）。安装资产为 `sand-iam-0.8.3.zip`；SHA-256：`ead163aceb2aa04bcbe8ba52a0820bf711716de88899bf68dedf3a0b1b164746`。完整更新日志中的 0.8.0–0.8.2 为开发候选历史，不表示这些候选单独正式发布。
+依据：[正式 Release](https://github.com/supdger/sand-iam/releases/tag/v0.8.3)。安装资产名与 SHA-256 以该 Release 公布的 `SHA256SUMS` 为准，校验步骤见[发布包校验](Release-package-verification)。完整更新日志中的 0.8.0–0.8.2 为开发候选历史，不表示这些候选单独正式发布。
 
 ## 完整历史与下一步
 

@@ -45,7 +45,7 @@ sha256sum "$BACKUP_FILE" "$BACKUP_FILE.list"
    都必须是单行 ASCII `^[0-9]+:[0-9]+:[0-9a-f]+$`，因此 warning、空值、空白、额外字段或其他命令输出也会
    fail-closed；它不会创建数据库：
 
-   ```sh restore-guard-contract
+   ```sh
    set -eu
 
    : "${SOURCE_PG_SERVICE:?source PostgreSQL service name is required}"
@@ -127,4 +127,4 @@ PostgreSQL 归档可读性、恢复后的关键对象/撤销状态、允许/拒�
 
 [文档首页](Home) · [排障](Troubleshooting)
 
-本页是详细文档的维护入口。本次源码整改后的后续构建不再复制此指南；已公开 v0.8.3 的 1053 条目 ZIP 保留原载荷，本轮不重打包或替换发行件。迁移前历史说明见 [旧文档](History-073-Backup-and-restore)。
+详细操作文档统一维护在本 Wiki；离线使用前请取得与所用版本匹配的副本。迁移前历史说明见 [旧文档](History-073-Backup-and-restore)。

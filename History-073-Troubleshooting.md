@@ -2,7 +2,7 @@
 
 # 排障指南
 
-适用于 SandIAM `0.7.3` 源码候选；安装兼容性与真实操作结果须在自己的隔离环境确认。当前候选尚未形成正式发行，发行状态见[版本与兼容性](Version-and-compatibility)。
+适用于 SandIAM `0.7.3` 源码候选；安装兼容性与真实操作结果须在自己的隔离环境确认。当前候选尚未形成正式发行，发行状态见[版本与兼容性](History-073-Version-and-compatibility)。
 
 先记录 SandIAM、SandAdmin 和 PostgreSQL 版本、操作时间、页面或接口、错误码、request id、
 组织/应用/环境代码和脱敏日志。不要发送密码、令牌、凭证、恢复码、私钥或数据库备份。
@@ -40,4 +40,4 @@ Webhook 可使用 `X-SandIAM-Event-Id` 关联同一事件。`delivered` 表示�
 
 ---
 
-[文档首页](Home) · [排障](History-073-Troubleshooting)
+[文档首页](History-073-Home) · [迁移前版本与兼容性](History-073-Version-and-compatibility)

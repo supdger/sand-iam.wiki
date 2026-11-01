@@ -2,7 +2,7 @@
 
 # 安全加固
 
-适用于 SandIAM `0.7.3` 源码候选；安装兼容性与真实操作结果须在自己的隔离环境确认。当前候选尚未形成正式发行，发行状态见[版本与兼容性](Version-and-compatibility)。
+适用于 SandIAM `0.7.3` 源码候选；安装兼容性与真实操作结果须在自己的隔离环境确认。当前候选尚未形成正式发行，发行状态见[版本与兼容性](History-073-Version-and-compatibility)。
 
 所有实际环境变量、默认值、密钥格式、worker 双开关和启用顺序见[配置参考](History-073-Configuration-reference)。
 不要凭功能名称猜配置键，也不要把“环境变量已设置”当成运行验收。
@@ -49,4 +49,4 @@
 
 ---
 
-[文档首页](Home) · [排障](History-073-Troubleshooting)
+[文档首页](History-073-Home) · [排障](History-073-Troubleshooting)

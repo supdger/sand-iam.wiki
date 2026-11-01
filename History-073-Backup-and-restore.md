@@ -2,7 +2,7 @@
 
 # 备份与恢复
 
-适用于 SandIAM `0.7.3` 源码候选；安装兼容性与真实操作结果须在自己的隔离环境确认。当前候选尚未形成正式发行，发行状态见[版本与兼容性](Version-and-compatibility)。
+适用于 SandIAM `0.7.3` 源码候选；安装兼容性与真实操作结果须在自己的隔离环境确认。当前候选尚未形成正式发行，发行状态见[版本与兼容性](History-073-Version-and-compatibility)。
 
 ## 备份范围
 
@@ -127,4 +127,4 @@ PostgreSQL 归档可读性、恢复后的关键对象/撤销状态、允许/拒�
 
 ---
 
-[文档首页](Home) · [排障](History-073-Troubleshooting)
+[文档首页](History-073-Home) · [排障](History-073-Troubleshooting)

@@ -2,7 +2,7 @@
 
 ## 文件来源、Shell 与工作目录
 
-从独立 [sand-iam 源码仓](https://github.com/supdger/sand-iam) 取得选定的 `0.8.3` 候选 revision，保留 `sdk/` 与 `examples/` 的相对目录关系。源码中已包含本页文件；源码候选不等于可下载的正式发行包，也不能混用历史 preview 的服务端与当前 SDK。下列命令使用 POSIX shell（Linux/macOS）；Windows 使用受控 POSIX shell，或按目标环境转换为 PowerShell 后另行验证。
+从独立 [sand-iam 源码仓](https://github.com/supdger/sand-iam) 取得选定的 `0.8.4` revision，保留 `sdk/` 与 `examples/` 的相对目录关系。源码中已包含本页文件；源码 revision 不等于可下载的正式发行包，也不能混用历史 preview 的服务端与当前 SDK。下列命令使用 POSIX shell（Linux/macOS）；Windows 使用受控 POSIX shell，或按目标环境转换为 PowerShell 后另行验证。
 
 把 `SAND_IAM_ROOT` 设置为包含 `info.ini`、`sdk/` 与 `examples/` 的 SandIAM 包根；独立源码仓中它是 `sand-iam/`，完整包解压后可能直接是解压目录。先检查该根，再进入本页目录：
 
@@ -12,12 +12,11 @@ test -f "$SAND_IAM_ROOT/info.ini" && test -d "$SAND_IAM_ROOT/sdk/php" || exit 1
 cd "$SAND_IAM_ROOT/examples/webman-business-app" || exit 1
 ```
 
-本页“本目录”及未注明的相对路径都以 `examples/webman-business-app/` 为基准。依赖安装、服务启动、schema执行和真实联调须具备相应环境授权；这里只明确落点，不代表本轮已运行。
+本页“本目录”及未注明的相对路径都以 `examples/webman-business-app/` 为基准。依赖安装、服务启动、`schema` 执行和真实联调须具备相应环境授权；这里只明确落点，不代表这些步骤已在你的环境运行。
 
 `standalone/` 段的依赖安装与启动须先 `cd "$SAND_IAM_ROOT/examples/webman-business-app/standalone"`；根目录给出的 `php standalone/tests/offline_test.php` 则从本页工作目录运行。
 
-
-源码入口对应独立 SandIAM `0.8.3` 候选；SDK 与示例随该源码提供，0.8.3 已公开发布，具体资产与验收范围见版本与兼容性页面。正文操作说明沿用既有指南，本轮未重新执行依赖安装或真实业务联调；使用前核对服务端版本和隔离环境。公开历史 `v0.7.6-preview` 与当前源码候选的边界见[版本与兼容性](Version-and-compatibility)。
+具体发行资产、验收范围，以及 `v0.7.6-preview` 等历史版本与当前源码的边界，见[版本与兼容性](Version-and-compatibility)。使用前核对服务端版本和隔离环境。
 
 这是一个可复制到业务 Webman 项目的最小案例：先用一份 onboarding manifest 声明业务资源、动作、接口和路由，再在写操作前由 SandIAM 中间件加载真实数据库对象并校验数据范围。它不创建客户主体、不写数据库，也没有任何秘密。
 

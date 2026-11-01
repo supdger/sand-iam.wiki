@@ -14,7 +14,7 @@
 
 **日常操作**
 
-- [管理员操作](Administrator-guide)
+- [管理员操作指南](Administrator-guide)
 - [应用用户操作](Application-user-guide)
 - [排障](Troubleshooting)
 
@@ -38,4 +38,8 @@
 - [备份恢复](Backup-and-restore)
 - [开发入口](Development)
 - [构建与校验](Build-tools)
+
+**归档与历史**
+
 - [升级版本参考](Upgrade-history)
+- [迁移前历史文档](Upgrade-history#迁移前历史文档)

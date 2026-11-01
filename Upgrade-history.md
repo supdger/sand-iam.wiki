@@ -1,6 +1,8 @@
 # 升级版本参考
 
-本文用于核对升级前提，不表示列出的版本已经正式发布。当前操作入口见[安装与升级](Installation-and-upgrade)。
+本页只覆盖 0.7.x 区间内逐段升级的前提（0.7.0 → 0.7.1 → 0.7.2 → 0.7.3），用于核对历史环境，不表示列出的版本已经正式发布。
+
+0.7.3 之后版本的升级前提、账本条数和可升级起点不在本页：当前操作入口见[安装与升级](Installation-and-upgrade)，适用范围和兼容条件见[版本与兼容性](Version-and-compatibility)。
 
 ### 0.7.0 升级到 0.7.1
 
@@ -38,22 +40,22 @@
 发布/回滚指针受同策略、同应用组合外键保护；迁移账本为 42 行且最大修订号为 41。
 生成的 `update.sql` 将 0.7.3 preflight 与 041 放在同一个显式 PostgreSQL 事务中。
 
+这一段升级的产出是 42 条迁移账本，属于 0.7.x 历史状态。它不是 0.8.x 的标准升级来源：0.8.x 要求的账本条数与结构前提见[安装与升级](Installation-and-upgrade)，不能用本节结果推断更高版本是否可直升。
 
-## 文档迁移前版本
+## 迁移前历史文档
 
-以下页面完整保留迁移前已公开说明；适用其各自声明的版本，不作为 0.8.3 候选验收证据。
-
-- [Application-integration](History-073-Application-integration)
-- [Application-user-guide](History-073-Application-user-guide)
-- [Backup-and-restore](History-073-Backup-and-restore)
-- [Configuration-reference](History-073-Configuration-reference)
-- [Installation-and-upgrade](History-073-Installation-and-upgrade)
-- [OpenAPI-import](History-073-OpenAPI-import)
-- [Release-package-verification](History-073-Release-package-verification)
-- [First-use](History-073-First-use)
-- [Administrator-guide](History-073-Administrator-guide)
-- [Security-hardening](History-073-Security-hardening)
-- [Troubleshooting](History-073-Troubleshooting)
+以下页面完整保留迁移前已公开的说明，适用其各自声明的 0.7.3 版本，不作为当前版本的验收证据。当前版本的对应说明见各页在侧边栏中的现行条目。
 
 - [迁移前文档首页](History-073-Home)
-- [迁移前兼容性声明](History-073-Version-and-compatibility)
+- [迁移前版本与兼容性](History-073-Version-and-compatibility)
+- [迁移前发布包校验](History-073-Release-package-verification)
+- [迁移前安装与升级](History-073-Installation-and-upgrade)
+- [迁移前第一次使用](History-073-First-use)
+- [迁移前管理员操作](History-073-Administrator-guide)
+- [迁移前应用用户操作](History-073-Application-user-guide)
+- [迁移前排障](History-073-Troubleshooting)
+- [迁移前应用接入](History-073-Application-integration)
+- [迁移前 OpenAPI 导入](History-073-OpenAPI-import)
+- [迁移前配置参考](History-073-Configuration-reference)
+- [迁移前安全加固](History-073-Security-hardening)
+- [迁移前备份恢复](History-073-Backup-and-restore)

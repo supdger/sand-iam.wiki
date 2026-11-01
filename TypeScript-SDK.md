@@ -1,6 +1,6 @@
 # SandIAM TypeScript SDK
 
-源码入口对应独立 SandIAM `0.8.3` 候选；SDK 与示例随该源码提供，0.8.3 已公开发布，具体资产与验收范围见版本与兼容性页面。正文操作说明沿用既有指南，本轮未重新执行依赖安装或真实业务联调；使用前核对服务端版本和隔离环境。公开历史 `v0.7.6-preview` 与当前源码候选的边界见[版本与兼容性](Version-and-compatibility)。
+源码入口对应独立 SandIAM `0.8.4` 源码；SDK 与示例随该源码提供，具体资产与验收范围见[版本与兼容性](Version-and-compatibility)。正文操作说明沿用既有指南，使用前核对服务端版本和隔离环境。公开历史 `v0.7.6-preview` 与当前源码的边界同见该页。
 
 接受邀请使用 `client.acceptInvitation({ token, username, password, displayName, requestId })`，返回 `id/display_name`，之后仍须登录。请求匿名发送，邀请令牌仅放在 POST body，不拼进 API URL；服务端依据邀请确定所属应用，SDK 不另传组织/应用。失败保留服务端错误码，不自动重试。
 
@@ -28,7 +28,7 @@
 pnpm add ../sand-iam/sdk/typescript
 ```
 
-这只安装本地目录，不能推断 npm registry 已有发布包。安装后，服务端 consumer 可导入并完成最小的“签发 → 验证”闭环：
+这只安装本地目录，不能推断 npm registry 已有发布包。该目录在 `package.json` 中声明的包名是 `@sand/iam-browser`，因此安装后仍按该包名导入，而不是按本地路径导入。安装后，服务端 consumer 可导入并完成最小的“签发 → 验证”闭环：
 
 ```ts
 import { SandIamClient } from '@sand/iam-browser'
@@ -49,7 +49,7 @@ const claims = await iam.verifyContext({
 if (claims.context_id !== issued.context_id) throw new Error('SandIAM context verification failed')
 ```
 
-只在可信服务端运行该程序；凭证和短期 context 不得进入浏览器、日志或前端构建物。请在自己的隔离环境运行并核对审计；本 README 不把示例视为真实调用已通过。
+只在可信服务端运行该程序；凭证和短期 context 不得进入浏览器、日志或前端构建物。请在自己的隔离环境运行并核对审计；本页不把示例视为真实调用已通过。
 
 `dist/` 是受锁定的本地 `pnpm-lock.yaml` 与 TypeScript 工具链从 `src/` 生成的 ESM
 消费载荷，不是手工维护的源码。修改 SDK 时只改 `src/`，执行 `pnpm run build`，并确认
@@ -81,17 +81,21 @@ const applied = await management.onboardingApply({
 `routeSyncPreview` / `routeSyncApply` 复用正式 onboarding manifest 的 `route_manifest` 阶段，不会猜测独立同步地址。`policySimulate` / `policyRollback`、`credentialIssue` / `credentialRotate` / `credentialRevoke`、`presetList` / `presetDraft` 均有强类型入口；写操作必须显式传合格的 request ID。`SandIamCredentialResult` 仅首次返回 `secretAvailable=true`，只能 `revealSecretOnce()` 交给密钥存储，禁止 `String()`、日志或 JSON 明文输出；重放一律无秘密。
 
 常见错误：`SAND_IAM_SDK_REQUEST_ID_REQUIRED` 是漏传写操作 request ID；`SAND_IAM_ONBOARDING_PREVIEW_STALE` 需重新预检；`SAND_IAM_IDP_PRESET_MANUAL_REQUIRED` 说明身份源只能人工专项接入；`SAND_IAM_SDK_INVALID_RESPONSE` 表示服务端返回了不安全的一次性秘密重放载荷。
+
 ## MFA 挑战提交
 
 `login()` 返回 `mfa_required` 时，用 `verifyMfaChallenge({ challengeToken, method: 'totp', code, requestId })` 提交挑战；恢复码使用 `method: 'recovery_code'`。Passkey 使用 `method: 'passkey'`、base64url `rawId` 以及 `response: { clientDataJSON, authenticatorData, signature, userHandle? }`，字段来自浏览器认证响应并编码为 base64url。
 
 请求固定绑定构造时的组织/应用，不附带会话 Authorization。请求失败后的同一次重试应保留 `requestId`。返回 `step_up: true` 与 `expires_in` 表示原会话升级成功，不是新登录；只有登录结果中的 `access_token` 才是新会话令牌。此方法不启动会话升级挑战。
+
 ## 密码恢复
 
 先调用 `forgotPassword({ identifier, channel: 'email', requestId })`，再调用 `resetPassword({ identifier, channel: 'email', code, password, requestId })`。短信通道值为 `'phone'`，不是 `'sms'`；重置使用 `password`，不是已登录改密接口的 `new_password`。两方法返回 `Promise<void>`，请求固定绑定配置中的组织/应用且不附带会话凭证。发送成功不表示账号存在；统一提示“如账号存在，重置验证码已发送”。重置后需要重新登录，SDK 不自动登录。失败保留 SDK 错误，重试同一次请求保留原请求号。
+
 ## 注册联系方式验证
 
 调用 `requestVerification({ identifier, channel: 'email', requestId })` 请求验证码，再调用 `confirmVerification({ identifier, channel: 'email', code, requestId })` 确认。手机通道为 `'phone'`。SDK 按通道推导 `email_verify` / `phone_verify`，不接受自定义 purpose 或密码恢复用途。两方法固定应用、匿名、返回 `Promise<void>`，不会自动登录；请求成功统一提示“如账号存在，验证码已发送”，不据此判断账号存在。错误继续抛出，同一次重试保留请求号。
+
 ## MFA 自助管理
 
 幂等重放可能返回 `secret_available: false`，此时 `secret/otpauth_uri/recovery_codes` 不存在，仍保留 factor_id 或 enabled 等状态。不要将它当作可再次展示的秘密，也不要自动重新签发。
@@ -99,11 +103,16 @@ const applied = await management.onboardingApply({
 登录后可用 `mfaFactors(requestId)` 查看 TOTP/Passkey；`startTotp({ name, currentPassword, requestId })` 返回 `factor_id/secret/otpauth_uri`，再用 `confirmTotp({ factorId, code, requestId })` 启用并取得 `recovery_codes`。`renameMfaFactor({ factorId, type, name, requestId })` 改名，`revokeMfaFactor({ factorId, type, password, requestId })` 撤销；type 仅为 `totp` 或 `passkey`。`regenerateRecoveryCodes({ password, requestId })` 重新生成恢复码。
 
 六项均要求会话 Authorization。开始使用 `current_password`，撤销与重生成使用 `password`，由服务验证真实当前密码，不能用已升级状态代替。SDK 不缓存 TOTP 秘密、恢复码，不自动保存或重试；调用方仅在受控内存中展示并完成安全交付后清除，不写日志或持久存储。错误按原 SDK 规则抛出。
-## Passkey 调用
+
+## 验证码配置
 
 登录或注册前可调用 `captchaConfiguration('login' | 'register', requestId)`：`required:false` 表示无需验证码；`required:true, available:false` 表示当前不可用，不能绕过；可用时读取 `widget.kind/site_key/action/application_binding`，由平台展示组件并把令牌交给已有登录或注册方法。该 GET 不读取会话。
 
+## 会话升级与联合身份解绑
+
 敏感操作需要近期验证时，由应用明确选择 `stepUpPassword(password, requestId)` 或 `startMfaStepUp(requestId)`；后者返回挑战，再通过 `verifyMfaChallenge` 提交。`step_up:true` 升级当前会话，不是新登录。`unlinkFederation(bindingId, requestId)` 返回 void，是否已完成升级、是否保留备用登录方式由服务端检查；SDK 不自动升级、解除绑定或重试。
+
+## Passkey 调用
 
 已登录时先调用 `passkeyRegistrationOptions({ name, currentPassword })`，将返回的 `public_key` 交给平台完成 `credentials.create`，再调用 `passkeyRegistrationFinish({ challengeToken, rawId, response })`。注册完成返回 `void`，不会生成登录令牌。
 

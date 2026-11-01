@@ -1,4 +1,4 @@
-> 本页由独立源码仓的详细指南迁入 Wiki。当前已公开版本为 0.8.3；正文中的候选或历史验收描述保留各自适用范围，不作为本轮运行证明。发行状态和真实验收范围见 [版本与兼容性](Version-and-compatibility)。
+> 本页由独立源码仓的详细指南迁入 Wiki。当前版本见[版本更新](Changelog)；正文中的候选或历史验收描述保留各自适用范围。发行状态和真实验收范围见 [版本与兼容性](Version-and-compatibility)。
 
 # 应用接入
 
@@ -77,17 +77,20 @@ Content-Type: application/json
 {"organization_code":"acme","application_code":"workbench","api_code":"work_item.read","api_version":"v1","attributes":{"request_channel":"api"},"entity_attributes":{"organization_id":42,"owner_identity_id":101}}
 ```
 
-<!-- sand-iam-doc-contract: decide.allow -->
+### 允许响应
+
 ```json
 {"code":200,"data":{"allowed":true,"code":"allowed","policy_ids":[12],"scope":{"equals":{"organization_id":42}},"application_id":3,"identity_id":101,"api_code":"work_item.read","api_version":"v1","resource_code":"work_item","action":"work_item.read","operation":"read","risk_level":"medium","request_id":"business-read-001","scope_checked":true}}
 ```
 
-<!-- sand-iam-doc-contract: decide.deny -->
+### 拒绝响应
+
 ```json
 {"code":200,"data":{"allowed":false,"code":"SAND_IAM_POLICY_DENIED","policy_ids":[],"scope":{},"application_id":3,"identity_id":101,"api_code":"work_item.read","api_version":"v1","resource_code":"work_item","action":"work_item.read","operation":"read","risk_level":"medium","request_id":"business-read-deny-001","scope_checked":false}}
 ```
 
-<!-- sand-iam-doc-contract: decide.error -->
+### 错误响应
+
 ```json
 {"code":403,"msg":"SAND_IAM_RESOURCE_SCOPE_DENIED: real entity is outside the permitted scope"}
 ```

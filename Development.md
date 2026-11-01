@@ -13,7 +13,7 @@ SandIAM 的权威源码是 [supdger/sand-iam](https://github.com/supdger/sand-ia
 | 数据结构与生命周期 | `migrations/`、`lifecycle/`、根 SQL | 已发布迁移不可改，追加迁移和精确升级前提 |
 | 发布输入 | `release-build-contract.json`、`tools/package-payload-policy.php` | clean commit、锁文件、生成范围和许可材料 |
 
-公开详细文档统一维护在本 Wiki；仓库保留 README、CHANGELOG、贡献与安全入口，以及直接约束源码的产品、授权与 P0 契约。本次源码整改后的后续构建通过 README 链接本 Wiki，不再复制整套指南。已公开 v0.8.3 的 1053 条目 ZIP 保留原载荷，本轮不重打包或替换发行件。离线操作前应从匹配版本的 Wiki 获取指南；迁移前说明见 [历史文档](Upgrade-history)。工具入口与构建边界见 [构建与校验](Build-tools)。
+公开详细文档统一维护在本 Wiki；仓库保留 README、CHANGELOG、贡献与安全入口，以及直接约束源码的产品、授权与 P0 契约。离线使用前请取得与所用版本匹配的副本；迁移前说明见 [历史文档](Upgrade-history)。工具入口与构建边界见 [构建与校验](Build-tools)。
 
 ## 安全的本地起点
 
@@ -34,5 +34,3 @@ php tools/generate-sbom.php --check
 说明可复现的触发条件、预期结果、当前行为、版本、错误码与脱敏 request ID；保留正向、拒绝、撤销和审计验证。安全问题按匹配版本包中的 `SECURITY.md` 私下报告，不公开令牌、密码、个人数据、私钥或数据库备份。
 
 [文档首页](Home) · [排障](Troubleshooting)
-
-长期运行边界与已冻结能力见 [开发运行契约](Runtime-contracts)。
