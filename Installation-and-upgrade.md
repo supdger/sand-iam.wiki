@@ -41,7 +41,7 @@ SandIAM 不负责创建数据库。请使用现有 SandAdmin 数据库；不要�
 
    本仓没有 SandAdmin 宿主的管理端构建或发布命令，不能据此虚构一条命令；使用宿主既定流程前先由
    运维方确认其构建入口。仓内可运行的只读包内检查是
-   `php sand-iam/tools/check-package-integrity.php`，其 `admin UI payload` 通过只证明源码载荷关系完整。
+   `php sand-iam/release/tools/check-package-integrity.php`，其 `admin UI payload` 通过只证明源码载荷关系完整。
    前端构建入口由宿主提供，插件源码仓不代替宿主构建流程。
    成功标志依次是 SandPackage 对完整 ZIP 明确报告安装成功、已部署管理端实际显示 SandIAM 菜单，并能打开
    总览；任一缺失都不是“管理端已发布”。不要把源码目录存在当成页面已经发布。

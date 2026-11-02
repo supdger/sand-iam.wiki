@@ -7,10 +7,10 @@
 在独立仓根目录运行；要求已有 PHP 和仓内冻结运行依赖。下列检查不连接数据库或启动服务：
 
 ```sh
-php tools/check-package-integrity.php
-php tools/check-release-payload.php
-php tools/generate-sbom.php --check
-php tools/build-lifecycle.php --check
+php release/tools/check-package-integrity.php
+php release/tools/check-release-payload.php
+php release/tools/generate-sbom.php --check
+php release/tools/build-lifecycle.php --check
 ```
 
 每项应正常结束，并说明未检查的范围。通过只表示包文件、依赖声明与 SQL 生成契约一致，不代表安装、业务调用或浏览器验收。
@@ -20,7 +20,7 @@ php tools/build-lifecycle.php --check
 `build-independent-release.php` 只接受已提交且干净的独立源码仓，从 Git blob 在两个独立 staging 目录构建相同 ZIP，核对逐条目哈希与冻结依赖契约。输出参数必须是仓外的绝对路径，且目录尚不存在：
 
 ```sh
-php tools/build-independent-release.php /controlled/review/sand-iam-candidate
+php release/tools/build-independent-release.php /controlled/review/sand-iam-candidate
 ```
 
 从真实用户环境选定这个目录；不要照抄 `/controlled/` 示例为机器既有路径。输出两份 ZIP 与构建清单。工具不安装、签名、上传或激活前端。提交和发布仍需各自有效授权；工作区有未提交修改时停止正式构建，不将草稿冒充正式工件。

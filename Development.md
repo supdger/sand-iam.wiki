@@ -11,7 +11,7 @@ SandIAM 的权威源码是 [supdger/sand-iam](https://github.com/supdger/sand-ia
 | 应用用户门户 | `portal/` | 应用用户会话，不消费后台管理员会话 |
 | 客户端契约 | `sdk/php/`、`sdk/typescript/`、`sdk/dart/` | 同时核对请求、错误码、秘密一次性交付和重试语义 |
 | 数据结构与生命周期 | `migrations/`、`lifecycle/`、根 SQL | 已发布迁移不可改，追加迁移和精确升级前提 |
-| 发布输入 | `release-build-contract.json`、`tools/package-payload-policy.php` | clean commit、锁文件、生成范围和许可材料 |
+| 发布输入 | `release-build-contract.json`、`release/tools/package-payload-policy.php` | clean commit、锁文件、生成范围和许可材料 |
 
 公开详细文档统一维护在本 Wiki；仓库保留 README、CHANGELOG、贡献与安全入口，以及直接约束源码的产品、授权与 P0 契约。离线使用前请取得与所用版本匹配的副本；迁移前说明见 [历史文档](Upgrade-history)。工具入口与构建边界见 [构建与校验](Build-tools)。
 
@@ -20,9 +20,9 @@ SandIAM 的权威源码是 [supdger/sand-iam](https://github.com/supdger/sand-ia
 以下命令从匹配源码的 `sand-iam/` 目录执行，要求已有 PHP 与锁定依赖。它们只检查文件、发布载荷和 SBOM，不连接数据库或启动服务：
 
 ```sh
-php tools/check-package-integrity.php
-php tools/check-release-payload.php
-php tools/generate-sbom.php --check
+php release/tools/check-package-integrity.php
+php release/tools/check-release-payload.php
+php release/tools/generate-sbom.php --check
 ```
 
 命令必须正常结束，并保留报告中未检查的部分。它们不证明安装、浏览器、外部协议或业务副作用已经通过。SDK 与 consumer 的检查入口见[PHP](PHP-SDK)、[TypeScript](TypeScript-SDK)、[Dart](Dart-SDK)和具体示例页。

@@ -41,23 +41,23 @@ SandIAM 的正式候选交付应同时提供四个彼此独立的文件：
 
 只有 ZIP 没有签名证明，或签名证明附带了无法从可信渠道核对的公钥，都不能证明来源。
 不要使用从尚未验证的 ZIP 中解出的脚本来验证同一个 ZIP；应从可信源码 revision、正式发布页
-或组织内受控工具库分别取得并核对摘要的三份输入：`tools/verify-release-bundle.php`、
-`tools/release-bundle-attestation.php` 和 `tools/package-payload-policy.php`。三者的可信来源
+或组织内受控工具库分别取得并核对摘要的三份输入：`release/tools/verify-release-bundle.php`、
+`release/tools/release-bundle-attestation.php` 和 `release/tools/package-payload-policy.php`。三者的可信来源
 revision/摘要边界独立于待验 ZIP；少任一份、或只信任同下载目录/ZIP 内的副本，都不能构成验证基础。
 
 ## 校验命令
 
-PHP 必须提供 `zip` 和 `sodium` 扩展。以下命令适用于 POSIX shell（Linux/macOS），工作目录为从独立可信来源取得的 SandIAM 验证工具目录，且其中包含 `tools/`。Windows 可用 PowerShell 执行同一 PHP 程序，但须改成 PowerShell 的多行续写规则或单行命令。四个待校验文件应放在工具源码目录之外：
+PHP 必须提供 `zip` 和 `sodium` 扩展。以下命令适用于 POSIX shell（Linux/macOS），工作目录为从独立可信来源取得的 SandIAM 验证工具目录，且其中包含 `release/tools/`。Windows 可用 PowerShell 执行同一 PHP 程序，但须改成 PowerShell 的多行续写规则或单行命令。四个待校验文件应放在工具源码目录之外：
 
 ```sh
-php tools/verify-release-bundle.php \
+php release/tools/verify-release-bundle.php \
   --artifact-manifest=/downloads/manifest.json \
   --archive=/downloads/sand-iam-0.7.3-release-unsigned.zip \
   --attestation=/downloads/sand-iam.release-attestation.json \
   --public-key=/trusted-keys/sand-iam-ed25519.pub
 ```
 
-命令中的 `tools/...` 表示从可信源码 revision 取得的验证工具；`/downloads/...` 和
+命令中的 `release/tools/...` 表示从可信源码 revision 取得的验证工具；`/downloads/...` 和
 `/trusted-keys/...` 是发布时必须填写的参数占位，须替换为分别从独立可信渠道取得的候选文件和公钥。
 它们不是安装包内路径，也不是任何固定机器路径。
 
